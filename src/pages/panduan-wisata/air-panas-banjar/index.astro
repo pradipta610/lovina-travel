@@ -1,0 +1,7 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { posts } from '../../../data/posts';
+
+const post = posts.find(item => item.slug === 'air-panas-banjar')!;
+---
+<GuidePage post={post} />
