@@ -10,7 +10,7 @@ const { whatsappUrl } = business;
 const site = Astro.site!;
 const pair = languagePair(Astro.url.pathname);
 const lang = pair?.isIndonesian ? 'id' : 'en';
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site);
+const canonical = new URL((lang === 'id' ? pair?.id : pair?.en) ?? Astro.url.pathname, site);
 const { image = '/images/lovina-dolphins-hero.webp', imageAlt = 'Dolphins at sunrise in Lovina, North Bali', article = false } = Astro.props;
 const socialImage = new URL(image, site);
 const structuredData = {
@@ -28,7 +28,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {pair && <><link rel="alternate" hreflang="en" href={new URL(pair.en.replace(/\/$/, '') || '/', site)} /><link rel="alternate" hreflang="id" href={new URL(pair.id.replace(/\/$/, ''), site)} /><link rel="alternate" hreflang="x-default" href={new URL(pair.en.replace(/\/$/, '') || '/', site)} /></>}
+    {pair && <><link rel="alternate" hreflang="en" href={new URL(pair.en, site)} /><link rel="alternate" hreflang="id" href={new URL(pair.id, site)} /><link rel="alternate" hreflang="x-default" href={new URL(pair.en, site)} /></>}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Utami Mesari Tours" />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />

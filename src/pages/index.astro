@@ -35,11 +35,11 @@ const pageData = {
   <header class="header" data-header>
     <div class="shell nav">
       <a class="brand" href="#top"><span class="brand-mark">U</span><span>Utami Mesari Tours<small>Lovina · North Bali</small></span></a>
-      <nav class="nav-links" aria-label="Main navigation"><a href="#tours">Sea tours</a><a href="#transport">Transport</a><a href="/gallery">Gallery</a><a href="#about">About</a><a href="/blog">Journal</a></nav>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#tours">Sea tours</a><a href="#transport">Transport</a><a href="/gallery/">Gallery</a><a href="#about">About</a><a href="/blog/">Journal</a></nav>
       <a class="button nav-cta" href={whatsappUrl}>Plan a trip <ArrowRight size={14}/></a>
       <button class="menu-button" aria-label="Open menu" aria-expanded="false"><span>Menu</span><Menu class="icon-open" size={18}/><X class="icon-close" size={18}/></button>
     </div>
-    <div class="mobile-nav"><a href="#tours">Sea tours</a><a href="#transport">Transport</a><a href="/gallery">Gallery</a><a href="#about">About Ayu</a><a href="/blog">Journal</a><a href={whatsappUrl}>Contact</a></div>
+    <div class="mobile-nav"><a href="#tours">Sea tours</a><a href="#transport">Transport</a><a href="/gallery/">Gallery</a><a href="#about">About Ayu</a><a href="/blog/">Journal</a><a href={whatsappUrl}>Contact</a></div>
   </header>
 
   <main>
@@ -112,12 +112,12 @@ const pageData = {
     <section class="gallery-preview section" id="gallery-preview">
       <div class="shell gallery-heading reveal">
         <div><p class="kicker">From the gallery</p><h2 class="title">A glimpse of<br/>the journey.</h2></div>
-        <div><p class="lede">Mornings on the sea, family-sized rides, and more room when everyone is coming along.</p><a href="/gallery">View the full gallery <ArrowRight size={14}/></a></div>
+        <div><p class="lede">Mornings on the sea, family-sized rides, and more room when everyone is coming along.</p><a href="/gallery/">View the full gallery <ArrowRight size={14}/></a></div>
       </div>
       <div class="shell gallery-teasers">
-        <a class="gallery-teaser dolphin reveal" href="/gallery#dolphins"><img src="/images/dolphin-journey.png" alt="Dolphin tour on the Lovina Sea" loading="lazy"/><span><small>01 · At sea</small>Dolphin tour <ArrowRight size={15}/></span></a>
-        <a class="gallery-teaser reveal" href="/gallery#family-transport"><img src="/images/family-transport.webp" alt="White family transport in North Bali" loading="lazy"/><span><small>02 · On the road</small>Family transport <ArrowRight size={15}/></span></a>
-        <a class="gallery-teaser reveal" href="/gallery#group-transport"><img src="/images/group-transport.webp" alt="Group transport vehicles in North Bali" loading="lazy"/><span><small>03 · More room</small>Group transport <ArrowRight size={15}/></span></a>
+        <a class="gallery-teaser dolphin reveal" href="/gallery/#dolphins"><img src="/images/dolphin-journey.png" alt="Dolphin tour on the Lovina Sea" loading="lazy"/><span><small>01 · At sea</small>Dolphin tour <ArrowRight size={15}/></span></a>
+        <a class="gallery-teaser reveal" href="/gallery/#family-transport"><img src="/images/family-transport.webp" alt="White family transport in North Bali" loading="lazy"/><span><small>02 · On the road</small>Family transport <ArrowRight size={15}/></span></a>
+        <a class="gallery-teaser reveal" href="/gallery/#group-transport"><img src="/images/group-transport.webp" alt="Group transport vehicles in North Bali" loading="lazy"/><span><small>03 · More room</small>Group transport <ArrowRight size={15}/></span></a>
       </div>
     </section>
 
@@ -149,8 +149,8 @@ const pageData = {
           <details><summary><span class="faq-number">04</span><span>Can I arrange a longer stay or a local itinerary?</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-answer"><p>Ask about long-term car and motorbike rentals, hotel or villa recommendations, and local trip planning. Availability, rental terms, and prices are confirmed directly with Ayu.</p></div></details>
         </div>
       </div>
-      <div class="shell journal-intro"><div><p class="kicker">A few notes from the north</p><h3>A little reading.<br/>A better trip.</h3></div><a href="/blog">Explore the journal <ArrowRight size={16}/></a></div>
-      <div class="shell journal-grid">{posts.map((post, index) => <a class="journal-card" href={`/blog/${post.slug}`}><div class="journal-image"><img src={post.image} alt={post.alt} loading="lazy"/><span class="journal-index">0{index + 1}</span><span class="journal-arrow"><ArrowRight size={21}/></span></div><div class="journal-copy"><span class="journal-category">{post.category}</span><h4>{post.title}</h4><p>{post.excerpt}</p><span class="journal-read">Read the story <ArrowRight size={14}/></span></div></a>)}</div>
+      <div class="shell journal-intro"><div><p class="kicker">A few notes from the north</p><h3>A little reading.<br/>A better trip.</h3></div><a href="/blog/">Explore the journal <ArrowRight size={16}/></a></div>
+      <div class="shell journal-grid">{posts.map((post, index) => <a class="journal-card" href={`/blog/${post.slug}/`}><div class="journal-image"><img src={post.image} alt={post.alt} loading="lazy"/><span class="journal-index">0{index + 1}</span><span class="journal-arrow"><ArrowRight size={21}/></span></div><div class="journal-copy"><span class="journal-category">{post.category}</span><h4>{post.title}</h4><p>{post.excerpt}</p><span class="journal-read">Read the story <ArrowRight size={14}/></span></div></a>)}</div>
     </section>
 
     <section class="contact section" id="contact"><div class="shell contact-inner reveal"><p class="kicker">Start here</p><h2>Tell us when you’re coming.</h2><p>Send your date, number of guests, pickup location, and the experience you want. We’ll help with the rest.</p><a class="button contact-button" href={whatsappUrl}>Chat with Bu Ayu <ArrowRight size={15}/></a><p class="contact-details"><a href={whatsappUrl}>{business.phone}</a><br/>Indonesian &amp; English · <a href={business.instagramUrl} target="_blank" rel="noreferrer">{business.instagramHandle}</a></p></div></section>

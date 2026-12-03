@@ -12,11 +12,11 @@ const featuredGuide = dolphinGuides[featured.slug];
   <main>
     <section class="journal-head shell"><p class="kicker">The journal</p><h1>Notes from<br/>North Bali.</h1><p>Practical guides, quiet places, and a little context for travelling around Lovina.</p></section>
     <section class="featured shell">
-      <a class="feature-image" href={`/blog/${featured.slug}`}><img src={featured.image} alt={featured.alt}/></a>
-      <div class="feature-copy"><p class="meta">{featured.category} · {featured.date}</p><h2><a href={`/blog/${featured.slug}`}>{featuredGuide?.displayHeading ?? featured.title}</a></h2>{featuredGuide?.subtitle && <p class="feature-subtitle">{featuredGuide.subtitle}</p>}<p>{featured.excerpt}</p><a class="read" href={`/blog/${featured.slug}`}>Read story <ArrowRight size={14}/></a></div>
+      <a class="feature-image" href={`/blog/${featured.slug}/`}><img src={featured.image} alt={featured.alt}/></a>
+      <div class="feature-copy"><p class="meta">{featured.category} · {featured.date}</p><h2><a href={`/blog/${featured.slug}/`}>{featuredGuide?.displayHeading ?? featured.title}</a></h2>{featuredGuide?.subtitle && <p class="feature-subtitle">{featuredGuide.subtitle}</p>}<p>{featured.excerpt}</p><a class="read" href={`/blog/${featured.slug}/`}>Read story <ArrowRight size={14}/></a></div>
     </section>
     <section class="post-grid shell">
-      {morePosts.map((post) => <article><a class="card-image" href={`/blog/${post.slug}`}><img src={post.image} alt={post.alt} loading="lazy"/></a><p class="meta">{post.category} · {post.date}</p><h2><a href={`/blog/${post.slug}`}>{post.title}</a></h2><p>{post.excerpt}</p><span><Clock3 size={13}/>{post.readTime}</span></article>)}
+      {morePosts.map((post) => <article><a class="card-image" href={`/blog/${post.slug}/`}><img src={post.image} alt={post.alt} loading="lazy"/></a><p class="meta">{post.category} · {post.date}</p><h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.excerpt}</p><span><Clock3 size={13}/>{post.readTime}</span></article>)}
     </section>
     <nav class="journal-services shell" aria-label="Plan with these guides"><p>Ready to turn your reading into a plan?</p><a href="/dolphin-tour-lovina/">Explore Lovina dolphin tours <ArrowRight size={14}/></a><a href="/transportasi/">Find Lovina &amp; Singaraja transport <ArrowRight size={14}/></a><a href="/tur-bali-utara/">Plan a North Bali tour <ArrowRight size={14}/></a></nav>
   </main>

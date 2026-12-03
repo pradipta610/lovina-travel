@@ -26,7 +26,7 @@ const articleData = {
   headline: post.title,
   description: post.excerpt,
   image: new URL(post.image, Astro.site).href,
-  mainEntityOfPage: new URL(`/blog/${post.slug}`, Astro.site).href,
+  mainEntityOfPage: new URL(`/blog/${post.slug}/`, Astro.site).href,
   publisher: { '@id': new URL('/#business', Astro.site).href },
   inLanguage: 'en',
   ...(guide ? { dateModified: guide.updated } : {}),
@@ -34,7 +34,7 @@ const articleData = {
 ---
 <BaseLayout title={`${post.title} — Utami Mesari Tours`} description={post.excerpt} image={post.image} imageAlt={post.alt} article>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleData).replace(/</g, '\\u003c')} />
-  <header class="article-nav shell"><a href="/blog"><ArrowLeft size={14}/> Journal</a><a class="brand" href="/">Utami Mesari</a><a href="/dolphin-tour-lovina/">Dolphin tours <ArrowRight size={14}/></a></header>
+  <header class="article-nav shell"><a href="/blog/"><ArrowLeft size={14}/> Journal</a><a class="brand" href="/">Utami Mesari</a><a href="/dolphin-tour-lovina/">Dolphin tours <ArrowRight size={14}/></a></header>
   <main>
     <article>
       <header class:list={['article-head shell', { 'long-heading': displayHeading.length > 45 }]}><p class="kicker">{post.category}</p><h1>{displayHeading}</h1>{subtitle && <p class="article-subtitle">{subtitle}</p>}<div><span>{post.date}</span><span><Clock3 size={13}/>{post.readTime}</span></div>{guide && <p class="article-updated">Last updated: <time datetime={guide.updated}>1 November 2026</time> · By Utami Mesari Tours</p>}</header>
@@ -46,7 +46,7 @@ const articleData = {
           <nav class="article-contents" aria-label="On this page"><h2>On this page</h2><ol>{guide.sections.map(section=><li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>
           {guide.sections.map(section=><section class="guide-section" id={section.id}><h2>{section.title}</h2><div set:html={section.html}/></section>)}
           <section class="guide-sources"><h2>Sources &amp; service information</h2><p>Tour arrangements here describe Utami Mesari Tours. Bu Ayu is the owner and booking contact; this article is not presented as her personal trip review. Package details are confirmed directly before payment. External sources below provide general context, not our prices or inclusions.</p><ul>{guide.sources.map(source=><li><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a><p>{source.note}</p></li>)}</ul><p>External sources checked: 1 November 2026. <a href="/dolphin-tour-lovina/#what-you-get">See our tour arrangements and optional extras</a>.</p></section>
-          <section class="related-guide"><p class="kicker">Continue planning</p><h2><a href={`/blog/${guide.relatedSlug}`}>{guide.relatedTitle} <ArrowRight size={18}/></a></h2></section>
+          <section class="related-guide"><p class="kicker">Continue planning</p><h2><a href={`/blog/${guide.relatedSlug}/`}>{guide.relatedTitle} <ArrowRight size={18}/></a></h2></section>
         </> : post.body.map((paragraph) => {
           const link = contextLinks.find(item => paragraph.includes(item.phrase));
           if (!link) return <p>{paragraph}</p>;
@@ -58,7 +58,7 @@ const articleData = {
       <aside class="article-sidebar" aria-label="Recommended articles">
         <div class="sidebar-sticky">
           <p class="kicker">Keep exploring</p><h2>Recommended<br/>reading.</h2>
-          <div class="sidebar-articles">{recommendedPosts.map(item => <a class="sidebar-card" href={`/blog/${item.slug}`}><img src={item.image} alt="" loading="lazy"/><div><span>{item.category}</span><h3>{dolphinGuides[item.slug]?.displayHeading ?? item.title}</h3><small>Read article <ArrowRight size={13}/></small></div></a>)}</div>
+          <div class="sidebar-articles">{recommendedPosts.map(item => <a class="sidebar-card" href={`/blog/${item.slug}/`}><img src={item.image} alt="" loading="lazy"/><div><span>{item.category}</span><h3>{dolphinGuides[item.slug]?.displayHeading ?? item.title}</h3><small>Read article <ArrowRight size={13}/></small></div></a>)}</div>
           <a class="sidebar-service" href={isDayGuide ? '/transportasi/' : '/dolphin-tour-lovina/'}><span>{isDayGuide ? 'Plan the route' : 'Ready for the sea?'}</span><strong>{isDayGuide ? 'Explore transport options' : 'Explore our dolphin tour'} <ArrowRight size={15}/></strong></a>
         </div>
       </aside>

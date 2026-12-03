@@ -2,7 +2,7 @@ export interface LocalSection { id: string; title: string; paragraphs: string[];
 export interface LocalPage {
   path: string; title: string; heading: string; label: string; description: string; answer: string;
   image: string; alt: string; kind: 'home' | 'service' | 'article' | 'index' | 'gallery';
-  focus: string; sections: LocalSection[]; faqs?: { q: string; a: string }[]; related: string[];
+  focus: string; updated?: string; sections: LocalSection[]; faqs?: { q: string; a: string }[]; related: string[];
 }
 export const indonesiaUpdated = '2026-11-15';
 export const indonesianPages: LocalPage[] = [
@@ -19,10 +19,10 @@ export const indonesianPages: LocalPage[] = [
       { id: 'about', title: 'Kenalan dengan Bu Ayu.', paragraphs: ['Bu Ayu adalah pemilik Utami Mesari Tours dan kontak Anda untuk membicarakan tur serta transportasi. Pekerjaannya di bidang asuransi sejak 2010 membangun relasi dengan pelaku hotel, villa, dan dolphin tour, yang kemudian berkembang menjadi usaha perjalanan di kawasan Lovina.', 'Anda bisa bertanya dalam bahasa Indonesia atau Inggris, termasuk meminta rekomendasi hotel dan villa serta bantuan menyusun rencana perjalanan. Jika membutuhkan sopir wanita, sampaikan sejak awal agar ketersediaannya dapat dicek.'] },
     ],
     faqs: [{ q: 'Bagaimana cara memesan?', a: 'Hubungi Bu Ayu melalui WhatsApp dengan tanggal, jumlah peserta, dan layanan yang dibutuhkan. Sepakati pilihan, total biaya, fasilitas, serta syarat pembayaran dan pembatalan sebelum membayar.' }, { q: 'Apakah bisa dibantu mengatur tur dan transportasi sekaligus?', a: 'Bisa dibicarakan melalui satu kontak, Bu Ayu. Pastikan rincian perahu, penjemputan, kendaraan, dan kunjungan lain tercantum dalam kesepakatan masing-masing.' }],
-    related: ['/dolphin-tour-lovina/', '/transportasi/', '/tur-bali-utara/', '/sewa-kendaraan-jangka-panjang/', '/gallery', '/blog'],
+    related: ['/dolphin-tour-lovina/', '/transportasi/', '/tur-bali-utara/', '/sewa-kendaraan-jangka-panjang/', '/gallery/', '/blog/'],
   },
   {
-    path: '/dolphin-tour-lovina/', kind: 'service', label: 'Pagi di laut Lovina', heading: 'Dolphin tour Lovina, mulai dari rencana Anda.',
+    path: '/dolphin-tour-lovina/', updated: '2026-12-03', kind: 'service', label: 'Pagi di laut Lovina', heading: 'Dolphin tour Lovina, mulai dari rencana Anda.',
     title: 'Dolphin Tour Lovina: Pilihan Perahu & Booking | Utami Mesari Tours', focus: 'dolphin tour Lovina',
     description: 'Pilih private atau sharing boat untuk dolphin tour Lovina bersama Utami Mesari Tours. Cek perkiraan jadwal, pickup hotel, dan cara meminta harga ke Bu Ayu.',
     answer: 'Utami Mesari Tours membantu mengatur dolphin tour di Lovina dengan pilihan private boat dan sharing boat. Perkiraan berangkat pukul 06.00 WITA dan kembali sekitar 08.00–09.00 WITA, tergantung paket. Harga, fasilitas, dan jadwal pasti disepakati langsung dengan Bu Ayu.',
@@ -30,13 +30,13 @@ export const indonesianPages: LocalPage[] = [
     sections: [
       { id: 'boats', title: 'Private boat atau sharing boat?', paragraphs: ['Sharing boat berarti Anda bergabung dengan peserta lain dalam satu perahu. Pilihan ini bisa dipertimbangkan jika Anda nyaman berbagi perjalanan dengan tamu lain.', 'Private boat dipesan khusus untuk rombongan Anda. Cocok dipertimbangkan jika ingin tetap bersama pasangan, keluarga, atau teman tanpa menambah peserta lain dalam perahu. Jadwal yang lebih fleksibel dan aktivitas tambahan tetap perlu disepakati, bukan otomatis didapat karena memilih private.'], items: ['Kirim jumlah dewasa dan anak beserta usia anak.', 'Tanyakan kapasitas perahu yang akan digunakan; kapasitas tiap perahu perlu dikonfirmasi.', 'Bandingkan harga total rombongan, bukan hanya angka per orang.'] },
       { id: 'your-morning', title: 'Jam berapa tur dimulai?', paragraphs: ['Gambaran waktu dari pengaturan Utami Mesari Tours: berangkat sekitar pukul 06.00 WITA, kembali sekitar pukul 08.00–09.00 WITA. Lama perjalanan mengikuti paket yang disepakati.', 'Waktu kumpul dan penjemputan dapat lebih awal daripada keberangkatan perahu. Setelah pembayaran, Anda menerima informasi kapten, titik kumpul yang tepat, dan rundown. Ikuti informasi booking tersebut, bukan sekadar pin umum Pantai Lovina.'] },
-      { id: 'pricing', title: 'Berapa harga dolphin tour Lovina?', paragraphs: ['Minta penawaran sesuai tanggal, jumlah peserta, dan pilihan perahu. Bu Ayu akan membantu mengecek pengaturan yang tersedia. Daftar harga tetap belum ditampilkan di halaman ini.', 'Sebelum membandingkan, pastikan harga berlaku per orang, per perahu, atau untuk seluruh rombongan. Tanyakan juga ketentuan anak dan biaya tambahan yang mungkin berlaku.'], items: ['Total biaya untuk semua peserta.', 'Aktivitas dan perlengkapan yang termasuk.', 'Biaya penjemputan hotel, jika diperlukan.', 'Syarat pembayaran, perubahan jadwal, pembatalan, dan penanganan cuaca buruk.'] },
+      { id: 'pricing', title: 'Berapa harga dolphin tour Lovina?', paragraphs: ['Minta penawaran sesuai tanggal, jumlah peserta, dan pilihan perahu. Bu Ayu akan membantu mengecek pengaturan yang tersedia. Daftar harga tetap belum ditampilkan di halaman ini.', 'Sebelum membandingkan, pastikan harga berlaku per orang, per perahu, atau untuk seluruh rombongan. Tanyakan juga ketentuan anak dan biaya tambahan yang mungkin berlaku.', 'Contoh: untuk dua dewasa dan satu anak yang menginap di Singaraja, minta harga total private dan sharing untuk tanggal serta kegiatan yang sama. Sebutkan usia anak dan minta biaya jemput serta perjalanan pulang diperinci. Sebelum membayar, tanyakan siapa yang mengabari jika cuaca mengubah jadwal, kapan kabar diberikan, dan bagaimana pembayaran ditangani jika tanggal pengganti tidak cocok.'], items: ['Total biaya untuk semua peserta.', 'Aktivitas dan perlengkapan yang termasuk.', 'Biaya penjemputan hotel, jika diperlukan.', 'Syarat pembayaran, perubahan jadwal, pembatalan, dan penanganan cuaca buruk.'] },
       { id: 'what-you-get', title: 'Fasilitas dan tambahan: sepakati dulu rinciannya.', paragraphs: ['Jangan menganggap snorkeling, berenang, makan, dokumentasi, atau perlengkapan tertentu sudah termasuk. Minta rincian paket tertulis dan tanyakan perlengkapan keselamatan yang sesuai untuk peserta.', 'Penjemputan hotel tersedia dengan biaya tambahan mengikuti lokasi. Jelaskan alamat menginap serta kebutuhan perjalanan pulang agar seluruh pengaturan transportasi jelas.'] },
       { id: 'booking', title: 'Cara booking bersama Bu Ayu.', paragraphs: ['Mulai dari tanggal dan kebutuhan Anda. Berikut alur untuk menyepakati tur sebelum berangkat.'], items: ['Kirim tanggal, jumlah dewasa dan anak, pilihan perahu, serta lokasi menginap.', 'Sepakati paket, total biaya, fasilitas, pickup, dan syarat pembayaran serta pembatalan sebelum membayar.', 'Setelah pembayaran, simpan informasi kapten, titik kumpul, dan rundown yang dikirim.', 'Datang sesuai waktu kumpul atau bersiap di lokasi penjemputan yang disepakati.'] },
       { id: 'travel-support', title: 'Butuh kendaraan atau rencana setelah tur?', paragraphs: ['Bu Ayu juga membantu transportasi pribadi dan rombongan serta rekomendasi hotel atau villa. Untuk tur lanjutan di Bali Utara, diskusikan tujuan dan waktu yang Anda miliki.', 'Kendaraan, akomodasi, dan kunjungan tambahan diatur terpisah dari tur perahu kecuali dinyatakan dalam kesepakatan.'] },
     ],
     faqs: [{ q: 'Apakah lumba-lumba pasti terlihat?', a: 'Jangan menganggap perjalanan ini sebagai jaminan penampakan. Lumba-lumba adalah satwa liar. Bicarakan ekspektasi perjalanan dan ketentuan jika kondisi tidak sesuai harapan sebelum booking.' }, { q: 'Bisa ikut bersama anak?', a: 'Sampaikan usia anak agar persyaratan peserta, kapasitas perahu, perlengkapan keselamatan, dan ketentuan harga dapat dicek. Halaman ini tidak menetapkan batas usia atau diskon anak.' }, { q: 'Kalau cuaca buruk bagaimana?', a: 'Konfirmasikan pilihan penjadwalan ulang dan ketentuan pembatalan atau pengembalian dana sebelum membayar. Ketentuan yang berlaku harus mengikuti kesepakatan booking Anda.' }],
-    related: ['/blog/sharing-or-private-boat', '/blog/best-time-to-see-dolphins-in-lovina', '/transportasi/', '/tur-bali-utara/', '/gallery'],
+    related: ['/blog/sharing-or-private-boat/', '/blog/best-time-to-see-dolphins-in-lovina/', '/transportasi/', '/tur-bali-utara/', '/gallery/'],
   },
   {
     path: '/transportasi/', kind: 'service', label: 'Perjalanan darat', heading: 'Transportasi Lovina dan Singaraja, sesuai perjalanan Anda.',
@@ -55,7 +55,7 @@ export const indonesianPages: LocalPage[] = [
     related: ['/transportasi/sewa-mobil-singaraja/', '/transportasi/rombongan/', '/sewa-kendaraan-jangka-panjang/', '/tur-bali-utara/', '/dolphin-tour-lovina/'],
   },
   {
-    path: '/transportasi/sewa-mobil-singaraja/', kind: 'service', label: 'Untuk pribadi dan keluarga', heading: 'Sewa mobil Singaraja dan Lovina, mulai dari rute Anda.',
+    path: '/transportasi/sewa-mobil-singaraja/', updated: '2026-12-03', kind: 'service', label: 'Untuk pribadi dan keluarga', heading: 'Sewa mobil Singaraja dan Lovina, mulai dari rute Anda.',
     title: 'Sewa Mobil Singaraja & Lovina | Utami Mesari Tours', focus: 'sewa mobil Singaraja',
     description: 'Tanyakan sewa mobil Singaraja dan Lovina untuk perjalanan pribadi atau keluarga. Pilihan Terios, Avanza, Xpander, dan Xenia dikonfirmasi melalui Bu Ayu.',
     answer: 'Untuk sewa mobil di Singaraja dan Lovina, Utami Mesari Tours menerima permintaan transportasi pribadi dan keluarga dengan pilihan Terios, Avanza, Xpander, atau Xenia. Kirim rute, tanggal, jumlah penumpang, dan bagasi untuk mengecek kendaraan serta harga.',
@@ -63,12 +63,12 @@ export const indonesianPages: LocalPage[] = [
     sections: [
       { id: 'options', title: 'Punya pilihan mobil? Sampaikan saja.', paragraphs: ['Terios, Avanza, Xpander, dan Xenia adalah pilihan mobil keluarga yang dapat ditanyakan. Jika belum tahu mana yang cocok, jelaskan jumlah orang dan ukuran barang bawaan agar Bu Ayu bisa membantu mengecek pilihan.', 'Model, jumlah kursi, ruang bagasi, dan unit yang digunakan perlu dikonfirmasi. Foto di website menggambarkan layanan transportasi, bukan jaminan unit tertentu tersedia pada tanggal Anda.'] },
       { id: 'driver', title: 'Sepakati kebutuhan sopir dan guide.', paragraphs: ['Jelaskan apakah Anda perlu antar jemput langsung atau kendaraan untuk mengunjungi beberapa tempat. Tanyakan pengaturan sopir dan, jika dibutuhkan, bantuan guide untuk perjalanan Anda.', 'Jika lebih nyaman dengan sopir wanita, sampaikan saat bertanya. Ketersediaannya perlu dicek terlebih dahulu. Layanan lepas kunci atau fasilitas tertentu tidak otomatis termasuk.'] },
-      { id: 'journey-ideas', title: 'Ke mana Anda ingin pergi?', paragraphs: ['Sampaikan titik awal di Lovina, Singaraja, Negara, atau Denpasar serta tujuan akhir. Untuk penjemputan bandara, sebutkan bandara dan jadwal penerbangan.', 'Untuk perjalanan dengan kunjungan, tanyakan rute Singaraja, Banjar, atau pilihan wisata Bali Utara. Urutan dan waktu tiap kunjungan perlu menyesuaikan lokasi jemput serta kondisi perjalanan.'] },
+      { id: 'journey-ideas', title: 'Ke mana Anda ingin pergi?', paragraphs: ['Sampaikan titik awal di Lovina, Singaraja, Negara, atau Denpasar serta tujuan akhir. Untuk penjemputan bandara, sebutkan bandara dan jadwal penerbangan.', 'Untuk perjalanan dengan kunjungan, tanyakan rute Singaraja, Banjar, atau pilihan wisata Bali Utara. Urutan dan waktu tiap kunjungan perlu menyesuaikan lokasi jemput serta kondisi perjalanan.', 'Contoh: empat orang ingin berangkat dari hotel di Lovina ke Air Panas Banjar dan Buddhist Temple, lalu kembali ke hotel. Sebutkan jam mulai dan batas waktu kembali. Minta harga kendaraan yang menunggu di kedua tujuan dan tanyakan apakah parkir, waktu tunggu, atau tambahan jam masuk dalam harga. Jika sekaligus pindah hotel, kirim jumlah dan ukuran koper agar susunan kursi dan bagasi bisa diperiksa.'] },
       { id: 'costs', title: 'Bandingkan harga dengan cakupan yang sama.', paragraphs: ['Minta total harga untuk tanggal dan rute Anda. Penawaran satu kali transfer tidak sama dengan kendaraan untuk berkeliling dan menunggu di beberapa tempat.'], items: ['Model dan kapasitas penumpang serta bagasi.', 'Sopir atau guide, BBM, parkir, dan tol.', 'Batas waktu penggunaan, waktu tunggu, serta perubahan rute.', 'Biaya tambahan, perjalanan pulang, dan ketentuan booking.'] },
       { id: 'booking', title: 'Cara meminta harga sewa mobil.', paragraphs: ['Kirim tanggal, lokasi jemput, tujuan, jumlah penumpang, dan koper. Tambahkan jadwal pulang atau daftar kunjungan bila diperlukan.', 'Setelah mendapat pilihan, sepakati kendaraan, cakupan harga, syarat pembayaran, serta titik dan jam jemput. Untuk kebutuhan tinggal lebih lama, tanyakan sewa mobil jangka panjang melalui halaman khususnya.'] },
     ],
     faqs: [{ q: 'Apakah semua model tersedia setiap hari?', a: 'Ketersediaan perlu dicek untuk tanggal Anda. Menyampaikan preferensi model belum berarti kendaraan tersebut sudah dipesan.' }, { q: 'Apakah harga sudah termasuk sopir dan BBM?', a: 'Minta rincian pada penawaran Anda. Jangan menganggap sopir, BBM, parkir, tol, atau waktu tambahan sudah termasuk tanpa kesepakatan.' }],
-    related: ['/transportasi/', '/transportasi/rombongan/', '/tur-bali-utara/', '/sewa-kendaraan-jangka-panjang/', '/gallery'],
+    related: ['/transportasi/', '/transportasi/rombongan/', '/tur-bali-utara/', '/sewa-kendaraan-jangka-panjang/', '/gallery/'],
   },
   {
     path: '/transportasi/rombongan/', kind: 'service', label: 'Berangkat bersama', heading: 'Transportasi rombongan Lovina dan Singaraja.',
@@ -83,7 +83,7 @@ export const indonesianPages: LocalPage[] = [
       { id: 'booking', title: 'Siapkan satu rangkuman untuk koordinator.', paragraphs: ['Kirim tanggal, jumlah dewasa dan anak, lokasi jemput, daftar tujuan, serta perkiraan barang bawaan. Cantumkan kebutuhan peserta yang perlu dipertimbangkan.', 'Setelah kendaraan dan harga disepakati, pastikan syarat pembayaran serta perubahan atau pembatalan jelas. Simpan kontak, jam kumpul, dan rincian rute untuk dibagikan kepada peserta.'] },
     ],
     faqs: [{ q: 'Hiace muat berapa orang?', a: 'Pilihan Hiace dalam informasi layanan Utami Mesari Tours tercatat hingga 15 penumpang dan 1 sopir. Tetap konfirmasi unit dan ruang bagasi sebelum booking.' }, { q: 'Elf muat berapa orang?', a: 'Pilihan Elf tercatat hingga 19 penumpang dan 1 sopir. Jumlah penumpang dan barang bawaan harus dibicarakan bersama saat mengecek kendaraan.' }, { q: 'Bisa sekalian memesan perahu dolphin?', a: 'Bisa ditanyakan kepada Bu Ayu. Kendaraan darat dan perahu adalah pengaturan terpisah; kapasitas, jadwal, serta biaya masing-masing perlu disepakati.' }],
-    related: ['/transportasi/', '/transportasi/sewa-mobil-singaraja/', '/dolphin-tour-lovina/', '/blog/sharing-or-private-boat', '/gallery'],
+    related: ['/transportasi/', '/transportasi/sewa-mobil-singaraja/', '/dolphin-tour-lovina/', '/blog/sharing-or-private-boat/', '/gallery/'],
   },
   {
     path: '/tur-bali-utara/', kind: 'service', label: 'Setelah pantai, ke mana?', heading: 'Tur Bali Utara, susun rute yang ingin Anda nikmati.',
@@ -101,7 +101,7 @@ export const indonesianPages: LocalPage[] = [
       { id: 'booking', title: 'Cara merencanakan tur.', paragraphs: ['Hubungi Bu Ayu dengan tanggal, lokasi jemput, jumlah peserta, dan tujuan pilihan. Setelah rute serta kebutuhan dibicarakan, cek rincian penawaran dan ketentuan booking.', 'Sepakati pembayaran, perubahan atau pembatalan, titik jemput, dan rundown. Jika ingin tinggal lebih lama, tanyakan juga sewa kendaraan jangka panjang secara terpisah.'] },
     ],
     faqs: [{ q: 'Apakah semua tujuan bisa dikunjungi sehari?', a: 'Belum tentu. Rute perlu disesuaikan dengan titik berangkat, waktu kunjungan, kondisi perjalanan, dan kebutuhan peserta. Pilih prioritas lalu diskusikan kelayakannya.' }, { q: 'Apakah dolphin tour sudah termasuk?', a: 'Tidak otomatis. Pilihan perahu, jadwal, transportasi, dan harga dolphin tour perlu disepakati terpisah kecuali tertulis dalam penawaran Anda.' }],
-    related: ['/blog/a-slow-day-in-north-bali', '/transportasi/sewa-mobil-singaraja/', '/transportasi/rombongan/', '/dolphin-tour-lovina/', '/sewa-kendaraan-jangka-panjang/'],
+    related: ['/blog/a-slow-day-in-north-bali/', '/transportasi/sewa-mobil-singaraja/', '/transportasi/rombongan/', '/dolphin-tour-lovina/', '/sewa-kendaraan-jangka-panjang/'],
   },
   {
     path: '/sewa-kendaraan-jangka-panjang/', kind: 'service', label: 'Untuk tinggal lebih lama', heading: 'Sewa kendaraan jangka panjang di Lovina.',
@@ -117,10 +117,10 @@ export const indonesianPages: LocalPage[] = [
       { id: 'booking', title: 'Sepakati serah terima dan pengembalian.', paragraphs: ['Kirim tanggal, lokasi, dan jenis kendaraan. Setelah ketersediaan diperiksa, sepakati unit, harga, syarat sewa, dan cara pembayaran.', 'Saat serah terima, periksa dan catat kondisi kendaraan serta perlengkapannya bersama pihak yang menyerahkan. Simpan kontak untuk kebutuhan selama sewa dan sepakati lokasi serta waktu pengembalian.'] },
     ],
     faqs: [{ q: 'Apakah tersedia paket sewa bulanan dengan harga tetap?', a: 'Harga dan periode sewa perlu ditanyakan berdasarkan tanggal serta kendaraan. Halaman ini belum menawarkan paket bulanan dengan tarif tetap.' }, { q: 'Apakah sudah termasuk helm, asuransi, atau kendaraan pengganti?', a: 'Fasilitas tersebut tidak dijanjikan di halaman ini. Minta rincian perlengkapan, perlindungan, dan penanganan gangguan dalam kesepakatan sewa Anda.' }],
-    related: ['/transportasi/', '/transportasi/sewa-mobil-singaraja/', '/tur-bali-utara/', '/gallery'],
+    related: ['/transportasi/', '/transportasi/sewa-mobil-singaraja/', '/tur-bali-utara/', '/gallery/'],
   },
   {
-    path: '/blog/sharing-or-private-boat', kind: 'article', label: 'Panduan memilih perahu', heading: 'Private atau sharing boat di Lovina: mana yang cocok?',
+    path: '/blog/sharing-or-private-boat/', kind: 'article', label: 'Panduan memilih perahu', heading: 'Private atau sharing boat di Lovina: mana yang cocok?',
     title: 'Perbedaan Private dan Sharing Boat Lovina | Utami Mesari Tours', focus: 'perbedaan private dan sharing boat Lovina',
     description: 'Pahami perbedaan private dan sharing boat Lovina, cara membandingkan biaya rombongan, serta pertanyaan sebelum memilih perahu dolphin tour.',
     answer: 'Sharing boat berarti bergabung dengan tamu lain dalam satu perahu. Private boat dipesan khusus untuk kelompok Anda. Pilih berdasarkan siapa yang ikut, kebutuhan rombongan, dan total biaya yang ditawarkan. Private tidak otomatis berarti tur lebih lama atau peluang melihat lumba-lumba lebih besar.',
@@ -133,10 +133,10 @@ export const indonesianPages: LocalPage[] = [
       { id: 'questions', title: 'Pertanyaan sebelum memilih.', paragraphs: ['Gunakan daftar ini untuk kedua pilihan perahu agar perbandingannya adil.'], items: ['Berapa total untuk seluruh peserta, dan bagaimana ketentuan anak?', 'Apa aktivitas dan perlengkapan yang masuk dalam harga?', 'Berapa kapasitas perahu yang akan dipakai?', 'Jam berapa kumpul, berangkat, dan perkiraan kembali?', 'Berapa biaya pickup serta bagaimana pengaturan pulangnya?', 'Apa syarat pembayaran, perubahan jadwal, dan penanganan cuaca buruk?'] },
       { id: 'decision', title: 'Pilih setelah rincian jelas.', paragraphs: ['Jika kebersamaan satu kelompok menjadi prioritas, mulai dengan meminta harga private. Jika nyaman bergabung dengan orang lain, bandingkan sharing untuk jumlah peserta yang sama.', 'Setelah memutuskan, lanjutkan ke halaman layanan untuk booking dan baca panduan persiapan. Mengamati satwa liar juga membutuhkan sikap tenang dan ruang bagi hewan untuk bergerak; jangan mengartikan jenis perahu sebagai jaminan penampakan.'] },
     ],
-    related: ['/dolphin-tour-lovina/', '/blog/best-time-to-see-dolphins-in-lovina', '/transportasi/rombongan/', '/blog'],
+    related: ['/dolphin-tour-lovina/', '/blog/best-time-to-see-dolphins-in-lovina/', '/transportasi/rombongan/', '/blog/'],
   },
   {
-    path: '/blog/best-time-to-see-dolphins-in-lovina', kind: 'article', label: 'Sebelum berangkat', heading: 'Persiapan dolphin tour Lovina: bawa apa, cek apa?',
+    path: '/blog/best-time-to-see-dolphins-in-lovina/', kind: 'article', label: 'Sebelum berangkat', heading: 'Persiapan dolphin tour Lovina: bawa apa, cek apa?',
     title: 'Persiapan Dolphin Tour Lovina: Barang & Jadwal | Utami Mesari Tours', focus: 'persiapan dolphin tour Lovina',
     description: 'Checklist persiapan dolphin tour Lovina: barang bawaan, waktu kumpul, pickup hotel, kebutuhan anak, dan rincian booking yang perlu dicek sebelum berangkat.',
     answer: 'Siapkan titik kumpul, kontak kapten, pengaturan pickup, dan tas kecil sejak malam sebelumnya. Bawa pakaian luar ringan, pelindung matahari, air minum, dan pelindung ponsel. Perahu Utami Mesari Tours diperkirakan berangkat sekitar 06.00 WITA; waktu kumpul atau jemput bisa lebih awal.',
@@ -150,10 +150,10 @@ export const indonesianPages: LocalPage[] = [
       { id: 'children', title: 'Jika membawa anak, cek pengaturannya dulu.', paragraphs: ['Sampaikan usia anak ketika meminta harga. Tanyakan persyaratan peserta, kapasitas, perlengkapan keselamatan yang sesuai, dan cara naik perahu.', 'Private boat dapat dipertimbangkan jika ingin tetap bersama keluarga, tetapi kapasitas dan perlengkapannya tetap harus dikonfirmasi. Jangan menganggap anak otomatis gratis atau setiap perahu memiliki pengaturan yang sama.'] },
       { id: 'after-trip', title: 'Sisakan jeda untuk rencana berikutnya.', paragraphs: ['Jangan membuat jadwal lanjutan terlalu rapat dengan perkiraan waktu kembali. Jika ingin lanjut ke air panas atau air terjun, bicarakan rutenya sebagai kunjungan terpisah.', 'Saat mengamati satwa, beri ruang dan hindari upaya menyentuh atau memberi makan. Prinsip umum pengamatan satwa dari NOAA dapat menjadi konteks; aturan Amerika Serikat tidak digunakan di sini sebagai hukum Indonesia.'] },
     ],
-    related: ['/dolphin-tour-lovina/', '/blog/sharing-or-private-boat', '/transportasi/', '/tur-bali-utara/', '/blog'],
+    related: ['/dolphin-tour-lovina/', '/blog/sharing-or-private-boat/', '/transportasi/', '/tur-bali-utara/', '/blog/'],
   },
   {
-    path: '/blog/a-slow-day-in-north-bali', kind: 'article', label: 'Ide perjalanan', heading: 'Menikmati Bali Utara tanpa buru-buru.',
+    path: '/blog/a-slow-day-in-north-bali/', kind: 'article', label: 'Ide perjalanan', heading: 'Menikmati Bali Utara tanpa buru-buru.',
     title: 'Itinerary Santai Bali Utara: Cara Menyusun Rute | Utami Mesari Tours', focus: 'itinerary santai Bali Utara',
     description: 'Susun itinerary santai Bali Utara dengan memilih prioritas, memberi jeda setelah dolphin tour, serta menyesuaikan rute dan transportasi bersama Bu Ayu.',
     answer: 'Untuk itinerary santai di Bali Utara, pilih tujuan utama lebih dulu, sisakan waktu perjalanan dan istirahat, lalu diskusikan urutannya dari lokasi menginap. Dolphin tour, kunjungan darat, dan transportasi perlu disepakati cakupannya masing-masing.',
@@ -164,18 +164,18 @@ export const indonesianPages: LocalPage[] = [
       { id: 'pace', title: 'Beri ruang untuk makan, istirahat, dan perubahan.', paragraphs: ['Sampaikan jika ada anak, peserta lanjut usia, atau kebutuhan akses tertentu. Waktu kunjungan yang nyaman bagi satu rombongan belum tentu sama bagi rombongan lain.', 'Sisakan jeda setelah perjalanan perahu dan sebelum kegiatan berikutnya. Jika cuaca atau kondisi perjalanan berubah, bicarakan penyesuaian dengan kontak perjalanan Anda.'] },
       { id: 'transport', title: 'Pilih kendaraan setelah kebutuhan jelas.', paragraphs: ['Mobil keluarga dapat ditanyakan untuk perjalanan pribadi. Untuk kelompok lebih besar, bandingkan Hiace dan Elf berdasarkan peserta serta bagasi.', 'Minta penawaran yang menjelaskan rute, waktu penggunaan, sopir atau guide, serta biaya kunjungan yang terpisah. Bu Ayu juga bisa membantu rekomendasi hotel dan villa; biaya menginap tidak otomatis masuk harga transportasi.'] },
     ],
-    related: ['/tur-bali-utara/', '/transportasi/sewa-mobil-singaraja/', '/transportasi/rombongan/', '/dolphin-tour-lovina/', '/blog'],
+    related: ['/tur-bali-utara/', '/transportasi/sewa-mobil-singaraja/', '/transportasi/rombongan/', '/dolphin-tour-lovina/', '/blog/'],
   },
   {
-    path: '/blog', kind: 'index', label: 'Panduan perjalanan', heading: 'Rencana lebih jelas, liburan lebih santai.',
+    path: '/blog/', kind: 'index', label: 'Panduan perjalanan', heading: 'Rencana lebih jelas, liburan lebih santai.',
     title: 'Panduan Lovina & Bali Utara | Utami Mesari Tours', focus: 'panduan perjalanan Lovina',
     description: 'Baca panduan memilih perahu dolphin tour Lovina, menyiapkan keberangkatan pagi, dan menyusun perjalanan santai di Bali Utara.',
     answer: 'Mulai dari panduan yang sesuai tahap perjalanan Anda: bandingkan private dan sharing boat sebelum memilih, baca checklist persiapan sebelum berangkat, atau cari ide menyusun hari di Bali Utara.',
     image: '/images/lovina-sunrise.png', alt: 'Perahu di perairan Lovina saat matahari terbit', sections: [],
-    related: ['/blog/sharing-or-private-boat', '/blog/best-time-to-see-dolphins-in-lovina', '/blog/a-slow-day-in-north-bali', '/dolphin-tour-lovina/', '/tur-bali-utara/', '/transportasi/'],
+    related: ['/blog/sharing-or-private-boat/', '/blog/best-time-to-see-dolphins-in-lovina/', '/blog/a-slow-day-in-north-bali/', '/dolphin-tour-lovina/', '/tur-bali-utara/', '/transportasi/'],
   },
   {
-    path: '/gallery', kind: 'gallery', label: 'Galeri Utami Mesari Tours', heading: 'Gambaran perjalanan di laut dan darat.',
+    path: '/gallery/', kind: 'gallery', label: 'Galeri Utami Mesari Tours', heading: 'Gambaran perjalanan di laut dan darat.',
     title: 'Galeri Utami Mesari Tours: Lovina & Transportasi', focus: 'galeri Utami Mesari Tours',
     description: 'Lihat gambar tur laut Lovina, transportasi keluarga, dan kendaraan rombongan di website Utami Mesari Tours. Konfirmasikan unit sebelum booking.',
     answer: 'Lihat gambaran tur laut serta transportasi keluarga dan rombongan. Gambar membantu mengenali jenis layanan; foto tidak menjadi jaminan unit, perlengkapan, atau aktivitas yang termasuk dalam booking Anda.',

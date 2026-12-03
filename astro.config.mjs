@@ -3,5 +3,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   vite: { plugins: [tailwindcss()] },
+  trailingSlash: 'always',
   site: 'https://tours.utamimesari.id',
 });
